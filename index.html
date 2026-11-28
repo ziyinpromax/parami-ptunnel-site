@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>P Tunnel — Key ထည့်၊ Lock လုပ်၊ iPhone ပါ သုံးလို့ရတယ်</title>
+<meta name="description" content="P Tunnel website — key စီမံတာ၊ Lock/Unlock, Sub Link, File ထုတ်တာ။ iPhone မှာလည်း သုံးလို့ရတယ်။">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="head">
+  <img src="assets/logo.png" alt="P Tunnel logo" class="logo">
+  <div>
+    <h1>P Tunnel</h1>
+    <p class="tag">Key ထည့် · Lock လုပ် · iPhone ပါ သုံးလို့ရတယ်</p>
+  </div>
+</header>
+
+<div class="notice">
+  <b>📱 iPhone သုံးတဲ့သူတွေအတွက်:</b> iPhone ဆို <b>APK တင်လို့မရပါ</b> — APK က Android အတွက်ပဲ ဖြစ်လို့။ <b>Link နဲ့ပဲ သုံးပါ</b> — ဒီ website ကနေ key ကို copy လုပ်ပြီး Streisand / V2Box app ထဲ ထည့်၊ အဲဒီ app ထဲမှာ Connect လုပ်ပါ။<br>
+  <b>⚠️ ဒီ website က VPN Connect လုပ်မပေးပါ</b> — browser က ဖုန်းတစ်ခုလုံးရဲ့ အင်တာနက်ကို လမ်းကြောင်းပြောင်းလို့မရလို့ပါ။ Connect က iPhone app (သို့) Android P Tunnel app ထဲမှာပဲ လုပ်ပါ။ ဒီ website က key စီမံတာ၊ Lock/Unlock, Sub, File ထုတ်တာပဲ လုပ်ပေးပါတယ်။
+</div>
+
+<nav>
+  <button data-tab="keys" class="sel">🔑 Keys</button>
+  <button data-tab="add">➕ Add Key</button>
+  <button data-tab="lock">🔒 Lock / Unlock</button>
+  <button data-tab="subs">🌐 Sub Link</button>
+  <button data-tab="iphone">🍎 iPhone</button>
+  <button data-tab="contact">📞 Contact</button>
+</nav>
+
+<main>
+  <section id="tab-keys" class="tab sel">
+    <h2>Key List <span id="keyCount"></span></h2>
+    <p class="muted">Key တွေက ဒီ browser ထဲမှာပဲ သိမ်းထားပါတယ် (localStorage) — server ကို ဘယ်တော့မှ မပို့ပါ။</p>
+    <div id="keyEmpty" class="empty">Key မရှိသေးပါ — Add Key ကနေ paste လုပ်ထည့်ပါ၊ ဒါမှမဟုတ် Link တစ်ခုကို ဖွင့်ပြီး auto-import လုပ်ပါ။</div>
+    <div id="keyList"></div>
+  </section>
+
+  <section id="tab-add" class="tab">
+    <h2>Key ထည့်မယ်</h2>
+    <p class="muted">vless / vmess / trojan / ss / socks / ssh / wireguard / hysteria1 / hysteria2 + nm- lock link တွေ ရပါတယ်။ တစ်ကြောင်းချင်း အများကြီး တစ်ခါတည်း paste လုပ်လို့ရပါတယ်။</p>
+    <textarea id="addText" rows="6" placeholder="vless://... (သို့) nm-vless://... ကို ဒီမှာ paste လုပ်ပါ"></textarea>
+    <div class="row">
+      <button id="pasteBtn" class="btn">📋 Paste</button>
+      <button id="addSaveBtn" class="btn primary">💾 သိမ်းမယ်</button>
+      <button id="pickFileBtn" class="btn">📁 File ရွေးမယ် (.txt)</button>
+      <input type="file" id="fileInput" accept=".txt,.conf,text/plain" hidden>
+    </div>
+    <p id="addMsg" class="msg"></p>
+  </section>
+
+  <section id="tab-lock" class="tab">
+    <h2>Lock Key လုပ်မယ်</h2>
+    <p class="muted">သာမန် key → nm- lock key။ <span class="warn">NetMod lock ဆိုတာ ဖုံးကွယ်ထားတာပဲ — လုံခြုံရေး အစစ်အမှန် မဟုတ်ပါ၊ decoder ရှိသူတိုင်း ဖွင့်လို့ရပါတယ်။</span></p>
+    <textarea id="lockPlain" rows="3" placeholder="သာမန် key (ဥပမာ vless://...) ကို ဒီမှာ paste လုပ်ပါ"></textarea>
+    <div class="row">
+      <button id="makeLockBtn" class="btn primary">🔒 Lock Key ထုတ်မယ်</button>
+    </div>
+    <pre id="lockOut" class="code">Lock key က ဒီမှာ ပေါ်လာမယ်</pre>
+    <div class="row">
+      <button id="lockCopyBtn" class="btn">📋 Copy</button>
+      <button id="lockExportBtn" class="btn">💾 Lock File ထုတ်မယ်</button>
+    </div>
+    <p id="lockMsg" class="msg"></p>
+    <hr>
+    <h2>Lock ဖြုတ်မယ် (Unlock)</h2>
+    <p class="muted">nm- / zivpn:// link ကို သာမန် key ပြန်ဖော်ပေးပါတယ်။ darktunnel link ကို website မှာ ဖြေမရသေးပါ — Android P Tunnel app မှာ ဖြေလို့ရပါတယ်။</p>
+    <textarea id="unlockText" rows="3" placeholder="nm-vless://... (သို့) zivpn://... ကို ဒီမှာ paste လုပ်ပါ"></textarea>
+    <div class="row"><button id="unlockBtn" class="btn primary">🔓 ဖွင့်မယ်</button></div>
+    <pre id="unlockOut" class="code">သာမန် key က ဒီမှာ ပေါ်လာမယ်</pre>
+    <div class="row">
+      <button id="unlockCopyBtn" class="btn">📋 Copy</button>
+      <button id="unlockSaveBtn" class="btn">💾 Key List ထဲ သိမ်းမယ်</button>
+    </div>
+    <p id="unlockMsg" class="msg"></p>
+  </section>
+
+  <section id="tab-subs" class="tab">
+    <h2>Sub Link</h2>
+    <p class="muted">Sub URL ထည့်ပြီး key တွေ အကုန် ဆွဲယူမယ်။ plain list + base64 နှစ်မျိုးလုံး ရပါတယ်။</p>
+    <input id="subName" type="text" placeholder="နာမည် (မထည့်လဲ ရပါတယ်)">
+    <input id="subUrl" type="url" placeholder="https://... Sub Link URL">
+    <div class="row"><button id="subAddBtn" class="btn primary">🌐 Sub ထည့်ပြီး ဆွဲမယ်</button></div>
+    <p id="subMsg" class="msg"></p>
+    <div id="subList"></div>
+    <hr>
+    <h3>Sub ဆွဲမရရင် — အကြောင်းအရာ paste လုပ်သွင်းမယ်</h3>
+    <p class="muted">Sub host တချို့က browser ကနေ ဆွဲတာကို ပိတ်ထားပါတယ် (CORS)။ အဲဒီအခါ Sub link ကို browser မှာ ဖွင့်ပြီး ရလာတဲ့ စာတွေကို ဒီမှာ paste လုပ်ပါ။</p>
+    <textarea id="subPasteText" rows="5" placeholder="Sub အကြောင်းအရာ (key တွေ တစ်ကြောင်းချင်း) ကို ဒီမှာ paste လုပ်ပါ"></textarea>
+    <div class="row"><button id="subPasteBtn" class="btn">📋 Paste ကနေ သွင်းမယ်</button></div>
+  </section>
+
+  <section id="tab-iphone" class="tab">
+    <h2>🍎 iPhone အတွက် Export</h2>
+    <p class="muted">Key List က key တစ်ခုရဲ့ ⋯ → <b>iPhone Export</b> နှိပ်ရင် ဒီနေရာမှာ key ပေါ်လာမယ်။</p>
+    <p id="iphoneKey" class="muted">key မရွေးရသေးပါ။</p>
+    <label>Key link</label>
+    <input id="iphoneLink" type="text" readonly placeholder="key link">
+    <div class="row">
+      <button id="iphoneCopyLink" class="btn">📋 Key Link Copy</button>
+      <button id="iphoneWg" class="btn" style="display:none">💾 WireGuard .conf Download</button>
+    </div>
+    <label>Share Link (ဖွင့်တာနဲ့ key auto-import ဖြစ်မယ်)</label>
+    <input id="iphoneShare" type="text" readonly placeholder="share link">
+    <div class="row"><button id="iphoneCopyShare" class="btn">🔗 Share Link Copy</button></div>
+    <h3>Streisand / V2Box ထဲ သွင်းနည်း (အခမဲ့)</h3>
+    <ol class="steps">
+      <li>App Store ကနေ <b>Streisand</b> (သို့) <b>V2Box</b> ကို အခမဲ့ download လုပ်ပါ။</li>
+      <li>အပေါ်က <b>Key Link Copy</b> နှိပ်ပြီး link ကို copy လုပ်ပါ။</li>
+      <li>Streisand/V2Box ဖွင့်ပြီး <b>+</b> → <b>Import from Clipboard</b> (သို့) <b>Add from URL</b> နှိပ်ပါ။</li>
+      <li>Key ပေါ်လာရင် ရွေးပြီး <b>Connect</b> နှိပ်ပါ — ချိတ်တာက အဲဒီ app က လုပ်ပေးပါမယ်။</li>
+      <li>Share Link ရရင် — link ကို နှိပ်ရုံနဲ့ P Tunnel website ပွင့်ပြီး key auto-import ဖြစ်မယ်၊ ပြီးရင် အပေါ်က အဆင့်အတိုင်း app ထဲ သွင်းပါ။</li>
+    </ol>
+    <h3>WireGuard key ဆိုရင်</h3>
+    <ol class="steps">
+      <li>App Store က <b>WireGuard</b> app (အခမဲ့, official) ကို download လုပ်ပါ။</li>
+      <li><b>WireGuard .conf Download</b> နှိပ်ပြီး .conf file ကို သိမ်းပါ။</li>
+      <li>WireGuard app ဖွင့်ပြီး <b>+</b> → <b>Import from file</b> → .conf file ရွေးပါ → Connect နှိပ်ပါ။</li>
+    </ol>
+    <div class="row"><button id="copySiteBtn" class="btn">🔗 Website Link Copy</button></div>
+  </section>
+
+  <section id="tab-contact" class="tab">
+    <h2>ဆက်သွယ်ရန်</h2>
+    <div class="card center">
+      <img src="assets/contact-avatar.png" alt="Parami Group" class="avatar">
+      <div class="cname">Parami Group</div>
+      <div class="cuser">@paramiteam1</div>
+      <a class="btn primary" href="https://t.me/paramiteam1" target="_blank" rel="noopener">💬 Telegram ဖွင့်မယ်</a>
+    </div>
+    <p class="muted center">P Tunnel v1.0 (website) · Key တွေက ဒီ browser ထဲမှာပဲ ရှိပါတယ်</p>
+  </section>
+</main>
+
+<div id="backdrop"></div>
+<div id="rowMenu" class="sheet">
+  <h3 id="menuTitle"></h3>
+  <div id="menuBody"></div>
+  <button id="menuCloseBtn" class="btn ghost">ပိတ်မယ်</button>
+</div>
+<div id="detailSheet" class="sheet">
+  <h3 id="detailTitle"></h3>
+  <div id="detailBody"></div>
+  <button id="detailCloseBtn" class="btn ghost">ပိတ်မယ်</button>
+</div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
